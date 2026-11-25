@@ -1,1 +1,4 @@
 .DS_Store
+
+# Local preview render of the resume source
+resume/resume.pdf

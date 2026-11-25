@@ -1,0 +1,139 @@
+/* ─────────────────────────────────────────────────────────────
+   Resume – print stylesheet (US Letter, two columns)
+
+   Everything is sized on a 13.5pt baseline grid so blank lines in the
+   original layout are just multiples of --line. Tweak the variables
+   below to change type size, spacing or column widths globally.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --ink: #000;
+  --muted: #ccc;       /* the little quote marks */
+  --link: #f0f;        /* contact links */
+  --note: #444;        /* one-line highlights under each job */
+
+  --font: 'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --size: 10pt;
+  --line: 13.5pt;      /* baseline grid */
+  --bullet-gap: 6.75pt; /* space between skill items (half a line) */
+
+  --col-gap-left: 267.75pt;   /* left column track (text width + gutter) */
+  --col-text: 231pt;          /* text width inside each column (~38 characters) */
+}
+
+@page {
+  size: Letter;
+  margin: 72pt 54pt 54pt;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 400 var(--size) / var(--line) var(--font);
+  font-synthesis: none;
+}
+
+p, h1, h2, h3, ul, li, blockquote, figure { margin: 0; padding: 0; }
+strong { font-weight: 700; }
+
+/* ── Masthead ─────────────────────────────────────────────── */
+.logo {
+  display: block;
+  width: 76.4pt;          /* 535px @ 504ppi */
+  height: 15pt;
+  margin-bottom: 19.5pt;  /* lands the name on the 106.5pt grid line */
+}
+.name { font-weight: 700; }
+.contact { margin-top: var(--line); }
+.contact a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* ── Two-column grid ──────────────────────────────────────── */
+.columns {
+  display: grid;
+  grid-template-columns: var(--col-gap-left) var(--col-text);
+  align-items: start;
+}
+.col { width: var(--col-text); }
+
+.masthead + .columns { margin-top: var(--line); }
+
+/* ── Section headings & blocks ────────────────────────────── */
+h2 {
+  font-size: var(--size);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: var(--line);
+}
+
+.block { margin-bottom: calc(var(--line) * 2); }
+.block--tight { margin-bottom: var(--line); }
+.col > :last-child { margin-bottom: 0; }  /* no trailing gap: it can spill onto a blank page */
+
+.objective { font-weight: 700; }
+
+/* ── Career ───────────────────────────────────────────────── */
+.job + .job { margin-top: var(--line); }
+.role,
+.school { font-weight: 700; }
+.job .note { color: var(--note); }
+
+/* ── Skills (arrow bullets, hanging indent) ────────────── */
+.skills { list-style: none; }
+.skills li {
+  position: relative;
+  padding-left: 18pt;
+}
+.skills li + li { margin-top: var(--bullet-gap); }
+.skills li::before {
+  content: '➔';
+  position: absolute;
+  left: 0;
+  font-family: 'Zapf Dingbats', 'Apple Symbols', 'Segoe UI Symbol', var(--font);
+}
+
+/* ── Page 2: recommendations ──────────────────────────────── */
+.page-title { margin-bottom: var(--line); }
+
+.rec + .rec { margin-top: calc(var(--line) * 2); }
+.rec p { margin-bottom: var(--line); }
+.rec footer {
+  position: relative;
+  padding-left: 12pt;
+}
+.rec footer::before {
+  content: '“';
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+/* ── Pagination ───────────────────────────────────────────── */
+.page { break-after: page; }
+.page:last-child { break-after: auto; }
+.job, .rec { break-inside: avoid; }
+
+/* ── On screen: show the pages as paper sheets ────────────── */
+@media screen {
+  body { background: #e9e9e9; }
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 24px auto;
+    padding: 72pt 54pt 54pt;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  }
+}
