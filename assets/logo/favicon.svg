@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228.57 228.57" role="img" aria-label="Kuzin">
+  <style>@media (prefers-color-scheme: dark){.ink{fill:#fff}.pair{fill:#ff57b9}}</style>
+  <path class="ink" fill="#000000" d="M0 0H28.57V39.71L63.22 0H100L56.38 50L100 100H63.22L28.57 60.29V100H0ZM128.57 0h28.57v50a21.43 21.43 0 0 0 42.86 0v-50h28.57v50a50 50 0 0 1 -100 0Z"/>
+  <path class="pair" fill="#e0008f" d="M0 128.57L100 128.57L100 142.86L49.57 200L100 200L100 228.57L0 228.57L0 214.29L50.43 157.14L0 157.14ZM228.57 128.57L228.57 228.57L214.29 228.57L157.14 178.14L157.14 228.57L128.57 228.57L128.57 128.57L142.86 128.57L200 179L200 128.57Z"/>
+</svg>
